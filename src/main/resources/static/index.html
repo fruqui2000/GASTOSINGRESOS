@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Gastos - Inicio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Iniciar Sesión</h2>
+  <form id="loginForm">
+    <input type="text" id="loginUser" placeholder="Usuario" required>
+    <input type="password" id="loginPass" placeholder="Contraseña" required>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <hr>
+
+  <h2>Crear Cuenta</h2>
+  <form id="registroForm">
+    <input type="text" id="regUser" placeholder="Nuevo Usuario" required>
+    <input type="password" id="regPass" placeholder="Contraseña" required>
+    <select id="regRol">
+      <option value="BASICO">Usuario Básico</option>
+      <option value="ADMIN">Administrador</option>
+    </select>
+    <button type="submit">Registrar</button>
+  </form>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

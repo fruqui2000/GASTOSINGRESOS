@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Gastos e Ingresos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+<body>
+<div style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Mi Calendario</h2>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <h3>Saldo Actual: <span id="saldoUsuario">Cargando...</span></h3>
+            <button id="btnLogout" style="background-color: #dc3545; width: auto; padding: 8px 15px; margin: 0;">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div id="notificaciones" style="margin-bottom: 15px; color: #007bff; font-weight: bold;"></div>
+
+    <div id="calendar"></div>
+</div>
+
+<div id="modalMovimiento" class="modal">
+    <div class="modal-content">
+        <h3>Nuevo Movimiento</h3>
+        <form id="formMovimiento">
+            <input type="text" id="descInput" placeholder="Descripción" required>
+            <input type="number" step="0.01" id="importeInput" placeholder="Importe (Ej: 50.50)" min="0.01" required>
+            <select id="catInput">
+                <option value="GASTO">Gasto</option>
+                <option value="INGRESO">Ingreso</option>
+            </select>
+            <input type="hidden" id="fechaInput">
+
+            <button type="submit">Guardar evento</button>
+            <button type="button" onclick="cerrarModal()" style="background-color: #6c757d; margin-top: 10px;">Cancelar</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/user.js"></script>
+</body>
+</html>

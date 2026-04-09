@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administrador</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+<body>
+<div style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Panel de Control - Todos los Movimientos</h2>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <h3>Saldo Total: <span id="saldoTotal">Cargando...</span></h3>
+            <button id="btnLogout" style="background-color: #dc3545; width: auto; padding: 8px 15px; margin: 0;">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div id="notificaciones" style="margin-bottom: 15px; color: #007bff; font-weight: bold;"></div>
+
+    <div id="calendar"></div>
+</div>
+
+<div id="modalAdmin" class="modal">
+    <div class="modal-content">
+        <h3>Gestionar Movimiento</h3>
+        <form id="formAdmin">
+            <input type="hidden" id="movimientoId">
+            <input type="hidden" id="movimientoUsuarioId">
+
+            <label style="font-size: 0.9em; color: #666;">Fecha (No modificable):</label>
+            <input type="text" id="fechaInputAdmin" readonly style="background-color: #e9ecef; color: #666;">
+
+            <input type="text" id="descInputAdmin" placeholder="Descripción" required>
+            <input type="number" step="0.01" id="importeInputAdmin" placeholder="Importe" min="0.01" required>
+            <select id="catInputAdmin">
+                <option value="GASTO">Gasto</option>
+                <option value="INGRESO">Ingreso</option>
+            </select>
+
+            <button type="submit" style="background-color: #28a745;">Guardar Cambios</button>
+            <button type="button" id="btnEliminar" style="background-color: #dc3545; margin-top: 10px;">Eliminar Movimiento</button>
+            <button type="button" onclick="cerrarModalAdmin()" style="background-color: #6c757d; margin-top: 10px;">Cancelar</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
